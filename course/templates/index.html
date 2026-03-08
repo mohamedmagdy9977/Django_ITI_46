@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-5">📚 Course List</h1>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+
+            <!-- Course Image -->
+            {% if course.course_img %}
+            <img src="{{ course.course_img.url }}" class="card-img-top" alt="{{ course.title }}">
+            {% else %}
+            <img src="https://via.placeholder.com/400x200.png?text=No+Image" class="card-img-top" alt="No image">
+            {% endif %}
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ course.title }}
+                    <span class="badge bg-primary">{{ course.code }}</span>
+                </h4>
+
+                <p class="text-muted">
+                    👨‍🏫 Teacher: <strong>{{ course.teacher }}</strong>
+                </p>
+
+                <h6>Students Enrolled ({{ course.students.count }})</h6>
+
+                <ul class="list-group list-group-flush">
+                    {% for student in course.students.all %}
+                    <li class="list-group-item">
+                        👤 {{ student }}
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No students enrolled
+                    </li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
